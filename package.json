@@ -1,0 +1,11 @@
+{
+  "name": "tour-password-advisory",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": "22.23.4"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}
