@@ -1,0 +1,254 @@
+{
+  "sources": {
+    "advisories": [
+      {
+        "id": "notice-a",
+        "kind": "notice",
+        "issuer": "head-office",
+        "revision": 1,
+        "candidates": [
+          "G4K",
+          "J20"
+        ],
+        "time": 21
+      },
+      {
+        "id": "notice-b",
+        "kind": "notice",
+        "issuer": "service-union",
+        "revision": 1,
+        "candidates": [
+          "G4K"
+        ],
+        "time": 23
+      },
+      {
+        "id": "notice-a2",
+        "kind": "withdrawal",
+        "issuer": "head-office",
+        "revokes": "notice-a",
+        "revision": 2,
+        "time": 35
+      },
+      {
+        "id": "limits",
+        "kind": "allowance",
+        "period": 30,
+        "total": 3,
+        "partners": [
+          "walk-co",
+          "gallery-co"
+        ]
+      }
+    ],
+    "local-identities": [
+      {
+        "id": "walk-81",
+        "kind": "credential",
+        "partner": "walk-co",
+        "account": "walk:v82",
+        "version": 2,
+        "bucket": "G4K",
+        "reference": "X2J7T",
+        "validFrom": 3,
+        "validTo": 27
+      },
+      {
+        "id": "walk-82",
+        "kind": "credential",
+        "partner": "walk-co",
+        "account": "walk:v82",
+        "version": 3,
+        "bucket": "C11",
+        "reference": "BJ81F",
+        "validFrom": 27
+      },
+      {
+        "id": "gallery-15",
+        "kind": "credential",
+        "partner": "gallery-co",
+        "account": "gallery:v31",
+        "version": 1,
+        "bucket": "G4K",
+        "reference": "T6A91",
+        "validFrom": 7
+      },
+      {
+        "id": "gallery-20",
+        "kind": "credential",
+        "partner": "gallery-co",
+        "account": "gallery:v32",
+        "version": 5,
+        "bucket": "J20",
+        "reference": "N8W00",
+        "validFrom": 2
+      },
+      {
+        "id": "session-old",
+        "kind": "session",
+        "account": "walk:v82",
+        "credential": "walk-81",
+        "factor": "password",
+        "startedAt": 24
+      },
+      {
+        "id": "session-strong",
+        "kind": "session",
+        "account": "walk:v82",
+        "factor": "independent-factor",
+        "startedAt": 25
+      },
+      {
+        "id": "session-gallery",
+        "kind": "session",
+        "account": "gallery:v31",
+        "credential": "gallery-15",
+        "factor": "password",
+        "startedAt": 26
+      },
+      {
+        "id": "verify-g7",
+        "kind": "factor-result",
+        "account": "gallery:v31",
+        "factor": "independent-factor",
+        "verifiedAt": 36
+      }
+    ],
+    "confirmation": [
+      {
+        "id": "batch-29",
+        "kind": "batch",
+        "issuer": "head-office",
+        "recordedAt": 29
+      },
+      {
+        "id": "batch-32",
+        "kind": "batch",
+        "issuer": "service-union",
+        "recordedAt": 32
+      },
+      {
+        "id": "confirm-call-7",
+        "kind": "query-reference",
+        "notice": "notice-a",
+        "reference": "X2J7T",
+        "queryReceipt": "r-7",
+        "submittedAt": 28
+      }
+    ]
+  },
+  "scripts": {
+    "confirmation": {
+      "verify": {
+        "notice-a:X2J7T": [
+          {
+            "status": 503,
+            "body": {
+              "reference": "X2J7T",
+              "status": "unknown"
+            }
+          },
+          {
+            "status": 200,
+            "body": {
+              "notice": "notice-a",
+              "reference": "X2J7T",
+              "match": true,
+              "time": 29
+            }
+          }
+        ],
+        "notice-b:X2J7T": [
+          {
+            "status": 200,
+            "body": {
+              "notice": "notice-b",
+              "reference": "X2J7T",
+              "match": true,
+              "time": 32
+            }
+          }
+        ],
+        "notice-a:T6A91": [
+          {
+            "status": 200,
+            "body": {
+              "notice": "notice-a",
+              "reference": "T6A91",
+              "match": false,
+              "time": 29
+            }
+          }
+        ],
+        "notice-b:T6A91": [
+          {
+            "status": 200,
+            "body": {
+              "notice": "notice-b",
+              "reference": "T6A91",
+              "match": true,
+              "time": 32
+            }
+          }
+        ],
+        "notice-a:N8W00": [
+          {
+            "status": 200,
+            "body": {
+              "notice": "notice-a",
+              "reference": "N8W00",
+              "match": false,
+              "time": 29
+            }
+          }
+        ]
+      },
+      "query-receipt": {
+        "r-7": [
+          {
+            "status": 503,
+            "body": {
+              "reference": "r-7",
+              "status": "unknown"
+            }
+          },
+          {
+            "status": 200,
+            "body": {
+              "reference": "r-7",
+              "status": "accepted",
+              "timingPeriod": 0,
+              "at": 29
+            }
+          }
+        ]
+      }
+    },
+    "local-identities": {
+      "login-proof": {
+        "walk-login-v3": [
+          {
+            "status": 200,
+            "body": {
+              "account": "walk:v82",
+              "credential": "walk-82",
+              "factor": "password",
+              "authenticatedAt": 31
+            }
+          }
+        ],
+        "gallery-extra": [
+          {
+            "status": 200,
+            "body": {
+              "account": "gallery:v31",
+              "factorProof": "verify-g7",
+              "factor": "independent-factor",
+              "authenticatedAt": 36
+            }
+          }
+        ]
+      }
+    }
+  }
+}
